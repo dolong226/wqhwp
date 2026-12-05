@@ -11,7 +11,7 @@ import numpy as np
 
 from _common import load_config, write_result
 from wqhwp.instances import sk_instance, spins, energy
-from wqhwp.quantize import bitplane
+from wqhwp.quantize import uniform_quantize
 from wqhwp.circuits import phase_separator, predict
 
 CFG = load_config("verify.json")
@@ -22,7 +22,7 @@ def main():
     for n, idx in CFG["instances"]:
         edges, w = sk_instance(777 + 10 * n + idx, n)
         for b in CFG["bits_b"]:
-            q, _, d = bitplane(w, b)
+            q, _, d = uniform_quantize(w, b)
             mag = np.rint(np.abs(q) / d).astype(int).tolist()
             sign = np.sign(w).astype(int).tolist()
             gamma = CFG["gamma"]

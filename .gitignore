@@ -5,3 +5,5 @@ figures/*.aux
 figures/*.log
 figures/*.xdv
 .DS_Store
+results_extended/
+STOP

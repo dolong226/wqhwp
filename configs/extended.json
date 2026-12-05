@@ -1,0 +1,41 @@
+{
+  "description": "Extended experiments on top of tradeoff.json: coarse-synthesis baseline, deeper circuits (p = 4..6), two more weight families, SK at n = 20. Optimizer protocol as run_tradeoff.py.",
+  "coarse": {
+    "about": "EXACT circuits of tradeoff.json at their p = 3 optimum; every R_z angle gets an independent error uniform in [-2 delta, 2 delta] (diagonal model)",
+    "deltas": [0.003, 0.01, 0.02, 0.03, 0.05, 0.1],
+    "draws": 10,
+    "rng": "default_rng([seed, 3000 + delta_index, draw])",
+    "output": "coarse_synthesis.jsonl"
+  },
+  "deep": {
+    "about": "EXACT / Q2 / Q3 on the SK instances of tradeoff.json, continued from the stored p = 3 angles by INTERP (+5 random starts) to p = 6",
+    "sizes": [14, 16, 18],
+    "arms": ["EXACT", "Q2", "Q3"],
+    "depths": [4, 5, 6],
+    "rng": "default_rng(seed * 100 + arm_index * 10 + p)",
+    "output": "deep_n<n>.jsonl (deep_n<n>_part<idx>.jsonl when run with --idx)"
+  },
+  "families": {
+    "about": "complete graphs; t5: w ~ Student-t with 5 degrees of freedom; logu: w = sign * 10^U(-1,1)",
+    "seed_base": {"t5": 620000000, "logu": 630000000},
+    "instance_seed": "seed = seed_base + 1000 * n + idx",
+    "sizes": {"14": 12, "16": 8, "18": 4},
+    "arms": ["EXACT", "Q1", "Q2", "Q3", "MAGKM_2", "MAGKM_3"],
+    "depths": [1, 2, 3],
+    "rng": "default_rng([seed, arm_index, p])",
+    "output": "families.jsonl"
+  },
+  "n20": {
+    "about": "8 new SK instances with n = 20",
+    "n": 20,
+    "count": 8,
+    "seed_base": 600000000,
+    "instance_seed": "seed = seed_base + 1000 * n + idx (the base of tradeoff.json)",
+    "arms": ["EXACT", "Q2", "Q3"],
+    "depths": [1, 2, 3],
+    "rng": "default_rng(seed * 100 + arm_index * 10 + p)",
+    "output": "sk_n20.jsonl"
+  },
+  "arm_index": {"EXACT": 0, "Q1": 1, "Q2": 2, "Q3": 3, "CLUSTER_4": 4, "GRID_4": 5, "MAGKM_2": 6, "MAGKM_3": 7},
+  "order": ["coarse", "deep", "families", "n20"]
+}

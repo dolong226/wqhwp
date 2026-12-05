@@ -1,0 +1,11 @@
+{
+  "description": "Optimizer noise floor: EXACT re-optimized with independent random starts on the 48 SK instances of tradeoff.json; Delta r between two EXACT runs measures how much of Delta r is optimizer variation.",
+  "family_key": "sk",
+  "sizes": {"14": 24, "16": 16, "18": 8},
+  "seed_base": 600000000,
+  "instance_seed": "seed = 600000000 + 1000 * n + idx (same instances as tradeoff.json)",
+  "replicas": [1, 2],
+  "depths": [1, 2, 3],
+  "optimizer": "as tradeoff.json (L-BFGS-B; p = 1: 10 random starts; p >= 2: INTERP + 5 random starts); random-start rng = default_rng([seed, 1000 + replica, p]), disjoint from the seeds of tradeoff.json",
+  "output": "noise_exact.json"
+}

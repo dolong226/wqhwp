@@ -30,9 +30,10 @@ def seed_of(c, n, idx):
 
 def value_groups(arm, w, q):
     """Sizes of the equal-angle groups of the VALUE construction (sign absorbed by X), or None for arms without it."""
-    if arm.startswith("BP"):
-        mag, _ = magnitudes(w, int(arm[2:]))
-        return [int((mag == v).sum()) for v in range(1, 2 ** int(arm[2:]))]
+    if arm.startswith("Q"):
+        b = int(arm[1:])
+        mag, _ = magnitudes(w, b)
+        return [int((mag == v).sum()) for v in range(1, 2 ** b)]
     if arm.startswith("MAGKM"):
         a = np.abs(q)
         return level_sizes(a[a > 0])

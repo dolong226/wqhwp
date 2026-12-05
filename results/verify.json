@@ -1,6 +1,6 @@
 {
  "script": "verify_circuits.py",
- "script_sha256": "0e588e342abf27a0983d94e6c24a37ef0e46e7746f275d23eee15e082db4dd70",
+ "script_sha256": "ede166c1a746bc08a406f9ae680f7fa129eb6fb8966920e0a84c54003099e87a",
  "config_sha256": "03e9480c7d0926d67e42820f2fe2356208ab6c76cee51d7aada78afb99fc61c8",
  "versions": {
   "python": "3.14.7",

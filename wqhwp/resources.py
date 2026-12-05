@@ -77,7 +77,7 @@ def value_count(mag, b, B):
 
 
 def constructions(mag, b, B):
-    """{construction: (rotations, Toffolis, peak extra ancillas)} for one instance with BP_b magnitudes mag.
+    """{construction: (rotations, Toffolis, peak extra ancillas)} for one instance with Q_b magnitudes mag.
 
     PER_TERM_L     one rotation per term of the original Hamiltonian
     PER_TERM_LP    one rotation per nonzero term of the rounded Hamiltonian

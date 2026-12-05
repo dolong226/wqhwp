@@ -1,18 +1,18 @@
 """Weight quantizers.
 
-BP_b       w_hat_e = s_e * d * m_e with s_e = sign(w_e) and m_e in {0, ..., 2^b - 1}; the step d minimizes ||w - w_hat||_2
+Q_b        w_hat_e = s_e * d * m_e with s_e = sign(w_e) and m_e in {0, ..., 2^b - 1}; the step d minimizes ||w - w_hat||_2
            over a 1D grid. Edges with m_e = 0 drop out of the phase separator.
 CLUSTER_k  optimal 1D k-means on the signed weights (dynamic programming).
 GRID_k     k equally spaced levels between min(w) and max(w).
 MAGKM_b    sign(w_e) times an optimal 1D quantizer of |w_e| with levels {0, c_1, ..., c_K}, K = 2^b - 1 (dynamic
-           programming; the smallest magnitudes map to 0). Same number of equal-angle groups as BP_b, unequal levels.
-PRUNE_b    w_e where BP_b keeps the edge (m_e > 0), 0 where BP_b drops it: isolates the effect of dropping edges.
+           programming; the smallest magnitudes map to 0). Same number of equal-angle groups as Q_b, unequal levels.
+PRUNE_b    w_e where Q_b keeps the edge (m_e > 0), 0 where Q_b drops it: isolates the effect of dropping edges.
 """
 import numpy as np
 
 
-def bitplane(w, b):
-    """BP_b quantizer. Returns (w_hat, nonzero bit-plane sizes, step d)."""
+def uniform_quantize(w, b):
+    """Q_b quantizer. Returns (w_hat, nonzero bit-plane sizes, step d)."""
     L = 2 ** b - 1
     a = np.abs(w)
     best = None
@@ -29,8 +29,8 @@ def bitplane(w, b):
 
 
 def magnitudes(w, b):
-    """Integer magnitudes m_e of BP_b and the step d."""
-    q, _, d = bitplane(w, b)
+    """Integer magnitudes m_e of Q_b and the step d."""
+    q, _, d = uniform_quantize(w, b)
     return np.rint(np.abs(q) / d).astype(int), d
 
 
@@ -113,11 +113,11 @@ def grid(x, k):
 
 
 def quantize(arm, w):
-    """arm in {EXACT, BP<b>, CLUSTER_<k>, GRID_<k>, MAGKM_<b>, PRUNE_<b>}."""
+    """arm in {EXACT, Q<b>, CLUSTER_<k>, GRID_<k>, MAGKM_<b>, PRUNE_<b>}."""
     if arm == "EXACT":
         return w.copy()
-    if arm.startswith("BP"):
-        return bitplane(w, int(arm[2:]))[0]
+    if arm.startswith("Q"):
+        return uniform_quantize(w, int(arm[1:]))[0]
     kind, k = arm.split("_")
     if kind == "MAGKM":
         return magkm(w, int(k))

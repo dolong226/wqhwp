@@ -11,9 +11,9 @@
   "seed_base": 700000000,
   "arms": [
     "EXACT",
-    "BP1",
-    "BP2",
-    "BP3",
+    "Q1",
+    "Q2",
+    "Q3",
     "CLUSTER_4",
     "GRID_4",
     "MAGKM_2",
